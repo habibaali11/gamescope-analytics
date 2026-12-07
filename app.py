@@ -66,17 +66,19 @@ if filtered.empty:
 
 total_sales = filtered[sales_col].sum()
 all_sales = raw.loc[raw.Year.between(years[0], years[1]), sales_col].sum()
-share = total_sales / all_sales * 100 if all_sales else 0
 top_game = filtered.loc[filtered[sales_col].idxmax()]
-top_platform = filtered.groupby("Platform")[sales_col].sum().idxmax()
+platform_totals = filtered.groupby("Platform")[sales_col].sum()
+top_platform = platform_totals.idxmax()
+platform_share = platform_totals.max() / all_sales * 100 if all_sales else 0
 prior = raw[raw.Year.between(max(int(raw.Year.min()), years[0] - 1), years[1] - 1) & raw.Genre.isin(genres) & raw.Platform.isin(platforms) & raw.Publisher.isin(publishers)][sales_col].sum()
 delta = (total_sales - prior) / prior * 100 if prior else None
 
-cards = st.columns(4)
-cards[0].metric(f"{region} sales", f"{total_sales:,.1f}M units", f"{delta:+.1f}% vs. prior period" if delta is not None else "No prior-period baseline")
+cards = st.columns(2)
+cards[0].metric(f"{region} sales", f"{total_sales:,.1f}M", f"{delta:+.1f}% vs. prior period" if delta is not None else "No prior-period baseline")
 cards[1].metric("Games in view", f"{len(filtered):,}")
-cards[2].metric("Top-selling game", str(top_game.Name), f"{top_game[sales_col]:.1f}M units")
-cards[3].metric("Leading platform", str(top_platform), f"{share:.1f}% of period sales")
+cards = st.columns(2)
+cards[0].metric("Top-selling game", str(top_game.Name), f"{top_game[sales_col]:.1f}M units")
+cards[1].metric("Leading platform", str(top_platform), f"{platform_share:.1f}% of period sales")
 
 yearly = filtered.groupby("Year", as_index=False)[sales_col].sum()
 genre_sales = filtered.groupby("Genre", as_index=False)[sales_col].sum().sort_values(sales_col, ascending=False)
