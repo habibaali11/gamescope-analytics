@@ -11,11 +11,13 @@ An interactive Streamlit dashboard for exploring video game sales by release yea
 
 ## Live dashboard
 
-Deployment link will be added here after publishing to Streamlit Community Cloud.
+Open the [GameStats dashboard](https://gamescope-analytics-5ydcjg9jvppurpjxeigest.streamlit.app/).
 
 ## Screenshots
 
-Dashboard screenshots will be added after the live app is published.
+![GameStats overview with KPI cards and insight callout](screenshots/dashboard-overview.jpg)
+
+![Interactive trend and comparison charts](screenshots/charts-detail.jpg)
 
 ## Business recommendations
 
