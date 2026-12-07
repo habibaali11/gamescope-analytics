@@ -76,7 +76,7 @@ prior = raw[raw.Year.between(prior_start, prior_end) & raw.Genre.isin(genres) & 
 delta = (total_sales - prior) / prior * 100 if prior else None
 
 cards = st.columns(2)
-cards[0].metric(f"{region} sales", f"{total_sales:,.1f}M", f"{delta:+.1f}% vs. prior period" if delta is not None else "No prior-period baseline")
+cards[0].metric(f"{region} sales", f"{total_sales:,.1f}M", f"{delta:+.1f}% vs. prior period" if delta is not None else None)
 cards[1].metric("Games in view", f"{len(filtered):,}")
 cards = st.columns(2)
 cards[0].metric("Top-selling game", f"{top_game.Name} ({top_game[sales_col]:.1f}M)")
@@ -87,7 +87,8 @@ genre_sales = filtered.groupby("Genre", as_index=False)[sales_col].sum().sort_va
 platform_genre = filtered.groupby(["Platform", "Genre"], as_index=False)[sales_col].sum()
 best_year = yearly.loc[yearly[sales_col].idxmax()]
 best_genre = genre_sales.iloc[0]
-st.info(f"**Insight:** {best_genre.Genre} leads the selected view with **{best_genre[sales_col]:,.1f}M** sales. The strongest release year is **{int(best_year.Year)}** ({best_year[sales_col]:,.1f}M). The leading platform is **{top_platform}**.")
+comparison_note = f"Sales are {delta:+.1f}% versus the previous equal-length period." if delta is not None else "No earlier equal-length period is available for this year selection."
+st.info(f"**Insight:** {best_genre.Genre} leads the selected view with **{best_genre[sales_col]:,.1f}M** sales. The strongest release year is **{int(best_year.Year)}** ({best_year[sales_col]:,.1f}M). The leading platform is **{top_platform}**. {comparison_note}")
 
 left, right = st.columns(2)
 with left:
